@@ -56,24 +56,154 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col custom-scroll selection:bg-brand-500 selection:text-white">
 
-  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between gap-2 h-16">
+  <!-- Full-Screen Dedicated Login / Sign Up Page -->
+  <section id="auth-portal-page" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/60 via-slate-950 to-slate-950">
+    <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      
+      <!-- Left Branding Panel -->
+      <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 border-slate-800 flex flex-col justify-between space-y-6 bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-900">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 via-indigo-600 to-amber-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
+              <i class="fa-solid fa-compass text-white text-xl"></i>
+            </div>
+            <div>
+              <h1 class="font-extrabold text-2xl tracking-tight text-white">CoursePilot</h1>
+              <p class="text-[11px] text-brand-400 font-semibold">One Student. One Dashboard. Complete Control.</p>
+            </div>
+          </div>
+          <h2 class="text-xl font-extrabold text-white leading-snug pt-2">
+            Your College Life, Organized in One Place.
+          </h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Log in with your student account or sign up as a new student. Your profile, weak/strong syllabus ticks, timetable attendance, and smart planner data stay saved privately on your own device.
+          </p>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center gap-2.5">
+            <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+            <span class="text-slate-300">Private on-device storage — your sign-up details are never shared globally.</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center gap-2.5">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+            <span class="text-slate-300">Unit-wise weak/strong topic sync directly into Smart Planner &amp; Practice Links.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login / Sign Up Card -->
+      <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border-slate-800 space-y-5 shadow-2xl">
+        <div class="flex items-center gap-2 p-1 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold">
+          <button onclick="switchAuthTab('login')" id="auth-tab-login" class="flex-1 py-2.5 rounded-lg bg-brand-600 text-white shadow transition">
+            <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Student Login
+          </button>
+          <button onclick="switchAuthTab('signup')" id="auth-tab-signup" class="flex-1 py-2.5 rounded-lg text-slate-400 hover:text-white transition">
+            <i class="fa-solid fa-user-plus mr-1.5"></i> New Student Sign Up
+          </button>
+        </div>
+
+        <div id="auth-feedback-msg" class="hidden p-3 rounded-xl text-xs font-bold flex items-center gap-2"></div>
+
+        <!-- Login Form -->
+        <div id="auth-form-login" class="space-y-4 text-xs">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1.5">Registration ID</label>
+            <input type="text" id="login-reg" placeholder="Enter Registration ID e.g. 12627095" class="w-full bg-slate-900 text-white p-3 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500 font-mono font-bold">
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1.5">Password</label>
+            <input type="password" id="login-pass" placeholder="Enter Account Password" onkeydown="if(event.key==='Enter') handleLoginSubmit()" class="w-full bg-slate-900 text-white p-3 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500 font-mono">
+          </div>
+
+          <button onclick="handleLoginSubmit()" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-extrabold text-xs transition shadow-lg shadow-brand-600/30">
+            Login to Dashboard
+          </button>
+
+          <div class="pt-3 border-t border-slate-800 space-y-2">
+            <span class="text-[10px] text-slate-400 font-semibold block">Pre-existing Authorized Student Profiles (Quick Fill):</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="fillAuthProfile('12627095', 'ajha24@1398')" class="p-2.5 rounded-xl bg-slate-900 hover:bg-brand-600/20 border border-slate-800 text-left transition">
+                <span class="font-bold text-white block text-[11px]">Abhishek K. Jha</span>
+                <span class="text-[10px] text-brand-400 font-mono">12627095</span>
+              </button>
+              <button onclick="fillAuthProfile('12625889', 'pratyush@1398')" class="p-2.5 rounded-xl bg-slate-900 hover:bg-brand-600/20 border border-slate-800 text-left transition">
+                <span class="font-bold text-white block text-[11px]">Pratyush</span>
+                <span class="text-[10px] text-brand-400 font-mono">12625889</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div id="auth-form-signup" class="hidden space-y-3.5 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Full Name</label>
+              <input type="text" id="signup-name" placeholder="e.g. Riya Sharma" class="w-full bg-slate-900 text-white p-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Registration ID</label>
+              <input type="text" id="signup-reg" placeholder="e.g. 12630001" class="w-full bg-slate-900 text-white p-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500 font-mono">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Section</label>
+              <input type="text" id="signup-section" value="K4P26NY" class="w-full bg-slate-900 text-white p-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500 font-mono uppercase">
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Programme</label>
+              <input type="text" id="signup-prog" value="B.Tech CSE" class="w-full bg-slate-900 text-white p-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Lifestyle Mode</label>
+              <select id="signup-lifestyle" class="w-full bg-slate-900 text-white p-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500">
+                <option value="hosteller">Hosteller</option>
+                <option value="dayscholar">Day Scholar</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Create Password</label>
+            <input type="password" id="signup-pass" placeholder="Minimum 4 characters" onkeydown="if(event.key==='Enter') handleSignupSubmit()" class="w-full bg-slate-900 text-white p-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500 font-mono">
+          </div>
+
+          <button onclick="handleSignupSubmit()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs transition shadow-lg shadow-emerald-600/30">
+            Create Account &amp; Enter Dashboard
+          </button>
+          <p class="text-[11px] text-slate-400 text-center">
+            Your account details &amp; academic progress are saved locally on this device only.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Authenticated Application Shell -->
+  <div id="app-shell" class="hidden w-full min-h-screen flex-1 flex flex-col">
+
+  <header class="sticky top-0 z-40 w-full bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-md">
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-3 h-16">
         
         <div class="flex items-center gap-2.5 flex-shrink-0">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-600 to-amber-500 flex items-center justify-center shadow-lg shadow-brand-500/20 flex-shrink-0">
             <i class="fa-solid fa-compass text-white text-base"></i>
           </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">CoursePilot</span>
-              <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-brand-500/20 text-brand-400 border border-brand-500/30">K4P26NY</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-lg tracking-tight pr-0.5 bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent whitespace-nowrap">CoursePilot</span>
+              <span id="header-section-badge" class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-brand-500/20 text-brand-400 border border-brand-500/30 whitespace-nowrap">K4P26NY</span>
             </div>
-            <p class="text-[10px] text-slate-400 font-medium hidden sm:block">Your College Life, Organized in One Place</p>
+            <p class="text-[10px] text-slate-400 font-medium hidden 2xl:block whitespace-nowrap">Your College Life, Organized in One Place</p>
           </div>
         </div>
 
-        <nav class="flex items-center gap-1 min-w-0 overflow-x-auto custom-scroll px-1">
+        <nav class="flex items-center gap-1 flex-shrink-0">
           <button onclick="switchTab('app')" id="tab-btn-app" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-brand-600 text-white shadow-md shadow-brand-600/30 whitespace-nowrap">
             <i class="fa-solid fa-table-columns"></i>
             <span>Dashboard</span>
@@ -93,10 +223,6 @@
           <button onclick="switchTab('exams')" id="tab-btn-exams" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 whitespace-nowrap">
             <i class="fa-solid fa-bullseye text-rose-400"></i>
             <span>Exams</span>
-          </button>
-          <button onclick="switchTab('slides')" id="tab-btn-slides" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <i class="fa-solid fa-film text-sky-400"></i>
-            <span>PPT Deck</span>
           </button>
           <button onclick="switchTab('report')" id="tab-btn-report" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 whitespace-nowrap">
             <i class="fa-solid fa-file-contract"></i>
@@ -172,9 +298,9 @@
               <i class="fa-solid fa-wand-magic-sparkles"></i>
               <span>Open Smart Planner</span>
             </button>
-            <button onclick="switchTab('slides')" class="px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition flex items-center gap-2 shadow-lg shadow-brand-600/30">
-              <i class="fa-solid fa-film"></i>
-              <span>10-Slide Deck</span>
+            <button onclick="switchTab('exams')" class="px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition flex items-center gap-2 shadow-lg shadow-brand-600/30">
+              <i class="fa-solid fa-bullseye"></i>
+              <span>Practice Syllabus</span>
             </button>
             <button onclick="switchTab('cgpa')" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-2 shadow-lg shadow-emerald-600/30">
               <i class="fa-solid fa-calculator"></i>
@@ -539,6 +665,20 @@
         </div>
       </div>
 
+      <!-- Synced Weak Syllabus Units Queue (Auto-synced from Exam Unit Ticks) -->
+      <div class="glass-card rounded-2xl p-6 border-rose-500/30 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-rose-400">Auto-Synced From Exam Practice Syllabus</span>
+            <h3 class="text-base font-extrabold text-white">Weak Units Practice Queue &amp; Direct Study Links</h3>
+          </div>
+          <button onclick="switchTab('exams')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold transition">
+            Edit Weak/Strong Topics in Exams →
+          </button>
+        </div>
+        <div id="planner-weak-units-panel" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
       <!-- Assignments & Submissions + Personalized Daily Tasks -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-6 glass-card rounded-2xl p-6 border-slate-800 space-y-4">
@@ -774,46 +914,6 @@
 
     </section>
 
-    <section id="view-slides" class="space-y-6 hidden">
-      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 border-slate-800">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-indigo-600/30 text-indigo-400 flex items-center justify-center font-bold">
-            <i class="fa-solid fa-presentation-screen"></i>
-          </div>
-          <div>
-            <h3 class="font-bold text-white text-sm">CoursePilot Showcase Presentation Deck</h3>
-            <p class="text-xs text-slate-400">10 Slides · Your College Life, Organized in One Place · One Student. One Dashboard. Complete Control.</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="prevSlide()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5">
-            <i class="fa-solid fa-chevron-left"></i> Prev
-          </button>
-          <span class="text-xs font-bold px-3 py-1 bg-slate-900 border border-slate-700 rounded-lg text-brand-400" id="slide-indicator">
-            Slide 1 / 10
-          </span>
-          <button onclick="nextSlide()" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition flex items-center gap-1.5">
-            Next <i class="fa-solid fa-chevron-right"></i>
-          </button>
-          <button onclick="toggleSlideFullScreen()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs ml-2" title="Toggle Fullscreen">
-            <i class="fa-solid fa-expand"></i>
-          </button>
-        </div>
-      </div>
-
-      <div id="slide-stage" class="relative rounded-2xl bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 border border-slate-800 p-8 sm:p-12 min-h-[540px] flex flex-col justify-between shadow-2xl overflow-hidden transition-all duration-300">
-        <div id="slide-content-body" class="space-y-6"></div>
-        <div class="pt-6 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-          <span class="flex items-center gap-2">
-            <span class="font-bold text-slate-300">CoursePilot</span> · Plan Better. Learn Smarter. Live Organized.
-          </span>
-          <span class="italic text-[11px]" id="slide-footer-tag">One Student. One Dashboard. Complete Control.</span>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 overflow-x-auto pb-2 custom-scroll" id="slide-thumbnails"></div>
-    </section>
-
     <section id="view-report" class="space-y-6 hidden">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-card p-6 rounded-2xl border-slate-800">
         <div>
@@ -872,58 +972,6 @@
         </div>
       </div>
       <button onclick="submitAddCourse()" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold transition">Add Course</button>
-    </div>
-  </div>
-
-  <div id="modal-login" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl relative">
-      <button onclick="closeLoginModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-sm">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div class="text-center space-y-2">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 via-indigo-600 to-amber-500 flex items-center justify-center mx-auto text-white text-xl shadow-lg shadow-brand-500/20">
-          <i class="fa-solid fa-shield-halved"></i>
-        </div>
-        <h3 class="text-xl font-extrabold text-white">Student Portal Authentication</h3>
-        <p class="text-xs text-slate-400">Restricted to authorized Section K4P26NY accounts.</p>
-      </div>
-
-      <div id="login-error-msg" class="hidden p-3 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 text-xs font-bold flex items-center gap-2 animate-bounce">
-        <i class="fa-solid fa-circle-xmark text-sm"></i>
-        <span>Invalid user or wrong credentials</span>
-      </div>
-
-      <div class="space-y-3.5 text-xs">
-        <div>
-          <label class="block text-slate-300 font-semibold mb-1">Registration ID</label>
-          <input type="text" id="login-reg" placeholder="Enter Registration ID e.g. 12627095" class="w-full bg-slate-800 text-white p-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500 font-mono font-bold">
-        </div>
-        <div>
-          <label class="block text-slate-300 font-semibold mb-1">Password</label>
-          <input type="password" id="login-pass" placeholder="Enter Account Password" class="w-full bg-slate-800 text-white p-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500 font-mono">
-        </div>
-
-        <div class="pt-2 border-t border-slate-800">
-          <span class="text-[10px] text-slate-400 font-semibold block mb-1.5">Quick Switch Authorized Profiles:</span>
-          <div class="flex items-center gap-2">
-            <button onclick="fillAuthProfile('12627095', 'ajha24@1398')" class="flex-1 p-2 rounded-lg bg-slate-800 hover:bg-brand-600/20 border border-slate-700 text-left transition">
-              <span class="font-bold text-white block text-[11px]">Abhishek K. Jha</span>
-              <span class="text-[9px] text-brand-400 font-mono">12627095</span>
-            </button>
-            <button onclick="fillAuthProfile('12625889', 'pratyush@1398')" class="flex-1 p-2 rounded-lg bg-slate-800 hover:bg-brand-600/20 border border-slate-700 text-left transition">
-              <span class="font-bold text-white block text-[11px]">Pratyush</span>
-              <span class="text-[9px] text-brand-400 font-mono">12625889</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="space-y-2 pt-2">
-        <button onclick="handleLoginSubmit()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold text-xs transition shadow-lg shadow-brand-600/30">
-          Authenticate & Enter Portal
-        </button>
-      </div>
     </div>
   </div>
 
@@ -1006,6 +1054,8 @@
 
   </div>
 
+  </div><!-- End #app-shell -->
+
   <script>
     const authorizedUsers = [
       {
@@ -1076,12 +1126,54 @@
         attPresent: 23, attDL: 1, attAbsent: 2, attCancelled: 0,
         caRule: "4 CAs (All 4 counted out of 30, 70% weight)",
         units: [
-          { id: "u1", num: 1, title: "Computer Systems, Memories & Programming Languages", score: 85, status: "completed" },
-          { id: "u2", num: 2, title: "Operating Systems Basics & Windows File System", score: 75, status: "completed" },
-          { id: "u3", num: 3, title: "Linux OS Basics, Directory Hierarchy & Shell Commands", score: 60, status: "pending" },
-          { id: "u4", num: 4, title: "Introduction to Cohorts & Professional Career Skill Sets", score: 80, status: "completed" },
-          { id: "u5", num: 5, title: "Computer Networks & Cyber Security Essentials", score: 55, status: "pending" },
-          { id: "u6", num: 6, title: "Version Control (Git/GitHub) & Developer Profile Creation", score: 45, status: "pending" }
+          {
+            id: "u1", num: 1,
+            title: "Computational Thinking & Computing Environment",
+            topics: "Computational Thinking (Decomposition, Pattern Recognition, Abstraction, Algorithms); OS Functions & Types, Linux File System & Basic Commands, Computer Networks & Devices, Hypervisor, VMs, Cloud Computing & Service Models.",
+            mastery: "strong", score: 85, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=computational+thinking+operating+system+linux+commands+cloud+computing",
+            notesUrl: "https://www.geeksforgeeks.org/operating-systems/"
+          },
+          {
+            id: "u2", num: 2,
+            title: "Version Control & Cyber Security Basics",
+            topics: "Version Control Systems, Git Installation & Configuration, GitHub Commands; Malware (Virus, Worm, Trojan, Spyware, Ransomware, Adware, Rootkit, Botnet), Phishing, Social Engineering, Password Security, MFA, Firewalls, Digital Footprint & Cyber Ethics.",
+            mastery: "neutral", score: 65, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=git+github+tutorial+cyber+security+basics+malware+firewall",
+            notesUrl: "https://www.geeksforgeeks.org/git-tutorial/"
+          },
+          {
+            id: "u3", num: 3,
+            title: "EDU-Revolution: Learning Opportunities & Benefits",
+            topics: "Introduction to EDU-Revolution (Vision & Objectives); SCRGM, Projects, Internships, Hackathons, Research, MOOCs (NPTEL/SWAYAM), RPL, Community Development; Grade Upgradation, Duty Leave, Earn While Learn; UMS Registration & Verification.",
+            mastery: "strong", score: 85, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=NPTEL+SWAYAM+certification+hackathons+student+innovation",
+            notesUrl: "https://swayam.gov.in/"
+          },
+          {
+            id: "u4", num: 4,
+            title: "AI/ML, Generative & Agentic AI & Emerging Tech",
+            topics: "AI & Machine Learning Types and Applications; Generative AI (Text/Image/Video Tools), Prompt Engineering, Ethical AI, AI Agents; Data Science, Big Data, IoT, Blockchain, Edge Computing, AR/VR, Digital Twins, Robotics & Quantum Computing.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=generative+ai+prompt+engineering+agentic+ai+emerging+technologies",
+            notesUrl: "https://www.geeksforgeeks.org/machine-learning/"
+          },
+          {
+            id: "u5", num: 5,
+            title: "Cohorts, Career Pathways & Professional Readiness",
+            topics: "Cohorts & Engineering Minors, Future Job Roles; Product/Service/Govt/Higher Studies/Entrepreneurship Pathways; Career Planning, Skill-Gap Analysis & IDP; Industry Interaction, Networking, Workplace Communication & Leadership.",
+            mastery: "neutral", score: 65, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=software+engineering+career+roadmap+product+vs+service+based+IDP",
+            notesUrl: "https://roadmap.sh/"
+          },
+          {
+            id: "u6", num: 6,
+            title: "Professional Portfolio Development & Dream CV",
+            topics: "Professional Portfolios (Projects, Research, Certifications, Internships, Hackathons, LinkedIn & GitHub Branding); Dream CV Preparation (Career Objectives, Competencies, Achievements, Technical & Soft Skills).",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=software+developer+portfolio+github+linkedin+ats+resume+cv+guide",
+            notesUrl: "https://www.geeksforgeeks.org/resume-building-guide/"
+          }
         ]
       },
       {
@@ -1099,12 +1191,54 @@
         attPresent: 22, attDL: 2, attAbsent: 2, attCancelled: 1,
         caRule: "3 CAs (Best 1 of CA1 & CA2 + CA3 mandatory, 45% weight)",
         units: [
-          { id: "u1", num: 1, title: "HTML Fundamentals, Document Structure & Links/Media", score: 85, status: "completed" },
-          { id: "u2", num: 2, title: "Advanced HTML: Complex Tables & Interactive Forms", score: 70, status: "completed" },
-          { id: "u3", num: 3, title: "Cascading Style Sheets (CSS): Selectors, Box Model & Flexbox", score: 50, status: "pending" },
-          { id: "u4", num: 4, title: "JavaScript Basics: Data Types, Loops & Conditionals", score: 40, status: "pending" },
-          { id: "u5", num: 5, title: "JS Functions, Event Handling & Client-Side Form Validation", score: 35, status: "pending" },
-          { id: "u6", num: 6, title: "Document Object Model (DOM) Tree Manipulation & GitHub Deployment", score: 60, status: "pending" }
+          {
+            id: "u1", num: 1,
+            title: "HTML Fundamentals",
+            topics: "Internet & Web Technologies, Client-Server Architecture, HTML5 Document Structure, Elements & Attributes, Text Formatting, Lists, Hyperlinks & Images, SVG Graphics, Audio/Video/Iframes, SEO Fundamentals & HTML Best Practices.",
+            mastery: "strong", score: 90, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=html5+full+course+chai+aur+code+fundamentals+svg+seo",
+            notesUrl: "https://developer.mozilla.org/en-US/docs/Web/HTML"
+          },
+          {
+            id: "u2", num: 2,
+            title: "Semantic HTML and Forms",
+            topics: "Semantic HTML Elements, Page Structure & Layout, Accessibility Fundamentals & Standards, Forms & Form Controls, Input Types & Attributes, Form Validation Basics, Tables & Data Representation, Responsive Content Structuring.",
+            mastery: "strong", score: 85, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=semantic+html+forms+tables+validation+accessibility+tutorial",
+            notesUrl: "https://www.w3schools.com/html/html_forms.asp"
+          },
+          {
+            id: "u3", num: 3,
+            title: "Cascading Style Sheets (CSS)",
+            topics: "CSS Selectors & Specificity, Colors, Units, Typography, Box Model, Positioning, Flexbox, CSS Grid, Pseudo Classes & Elements, Attribute Selectors, Form Styling, CSS Variables, Responsive Web Design, Animations & Transitions.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=css+box+model+flexbox+grid+animations+responsive+design+tutorial",
+            notesUrl: "https://developer.mozilla.org/en-US/docs/Web/CSS"
+          },
+          {
+            id: "u4", num: 4,
+            title: "JavaScript Fundamentals",
+            topics: "Introduction to JavaScript, Variables & Constants, Data Types, Operators & Expressions, Strings & String Methods, Numbers & Booleans, Conditional Statements, Functions, Scope, Arrays & Array Operations, Objects & Manipulation.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=javascript+fundamentals+variables+functions+arrays+objects+chai+aur+code",
+            notesUrl: "https://javascript.info/first-steps"
+          },
+          {
+            id: "u5", num: 5,
+            title: "Interactive Web Development",
+            topics: "Loops, Higher Order & Callback Functions, DOM Selection & Manipulation, Event Handling, Dynamic Content, JS Form Validation, RegEx, Date/Time, Audio/Video Events, Web Storage API (Local/Session), Fetch API & JSON, Geolocation & Drag-Drop API.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=javascript+dom+manipulation+events+fetch+api+localstorage+tutorial",
+            notesUrl: "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+          },
+          {
+            id: "u6", num: 6,
+            title: "Web Application Development and Deployment",
+            topics: "Debugging Techniques, Browser DevTools, Error Handling, Interactive UI & Client-Side App Design, Code Organization, Performance Fundamentals, GitHub Repository Management, GitHub Pages Hosting, Best Practices & GitHub Copilot.",
+            mastery: "neutral", score: 65, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=chrome+devtools+debugging+github+pages+hosting+web+deployment",
+            notesUrl: "https://docs.github.com/en/pages"
+          }
         ]
       },
       {
@@ -1122,12 +1256,54 @@
         attPresent: 28, attDL: 2, attAbsent: 2, attCancelled: 1,
         caRule: "3 CAs (Best 2 of 3 counted out of 20, 35% weight)",
         units: [
-          { id: "u1", num: 1, title: "Programming Environment Setup, Variables & Expressions", score: 90, status: "completed" },
-          { id: "u2", num: 2, title: "Conditional & Iterative Statements (Loops & Branching)", score: 85, status: "completed" },
-          { id: "u3", num: 3, title: "Core Data Structures: Strings, Lists, Tuples, Sets & Dictionaries", score: 80, status: "completed" },
-          { id: "u4", num: 4, title: "Modular Functions, Variable Scope & Recursion", score: 70, status: "completed" },
-          { id: "u5", num: 5, title: "Object-Oriented Programming (OOP): Classes, Objects & Inheritance", score: 65, status: "pending" },
-          { id: "u6", num: 6, title: "File Handling, Exceptions & Regular Expressions (RegEx)", score: 50, status: "pending" }
+          {
+            id: "u1", num: 1,
+            title: "Programming Environment, Variables & Expressions",
+            topics: "Setting up Python Environment (Versions, Windows, Hello World); Variables, Expressions & Statements, Naming & Keywords, NameError, Values & Types, Operators & Operands, Order of Operations, String Operations, Composition & Comments.",
+            mastery: "strong", score: 90, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=python+setup+variables+expressions+operators+codewithharry",
+            notesUrl: "https://docs.python.org/3/tutorial/introduction.html"
+          },
+          {
+            id: "u2", num: 2,
+            title: "Conditional & Iterative Statements",
+            topics: "Conditional Statements (Modulus Operator, Random Numbers, Boolean Expressions, Logic Operators, Nested Conditionals); Iterative Statements (While, For Loops, Nested For/While, Random Numbers in Loops, Encapsulation & Generalization).",
+            mastery: "strong", score: 85, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=python+if+else+conditionals+for+while+loops+nested+loops",
+            notesUrl: "https://www.geeksforgeeks.org/python-loops-and-control-statements/"
+          },
+          {
+            id: "u3", num: 3,
+            title: "Strings, Lists, Tuples and Dictionaries",
+            topics: "Strings (Traversal, Slices, Comparison, find(), Looping & Counting); Lists (Operations, Slices, Deletion, Loops, Nested Lists); Tuples & Dictionaries (Mutability, Tuple Assignment/Return, Dict Methods, Sparse Matrices, Aliasing & Copying).",
+            mastery: "neutral", score: 65, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=python+strings+lists+tuples+dictionaries+full+tutorial",
+            notesUrl: "https://docs.python.org/3/tutorial/datastructures.html"
+          },
+          {
+            id: "u4", num: 4,
+            title: "Functions and Recursion",
+            topics: "Function Calls, Type Conversion and Coercion, Math Functions, Adding New Functions, Parameters and Arguments, Recursion and its Use.",
+            mastery: "neutral", score: 65, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=python+functions+parameters+recursion+tutorial",
+            notesUrl: "https://www.geeksforgeeks.org/python-functions/"
+          },
+          {
+            id: "u5", num: 5,
+            title: "Classes, Objects & OOP Terminology",
+            topics: "Creating Classes, Creating Instance Objects, Accessing Attributes; Object-Oriented Programming Terminology: Class Inheritance, Overriding Methods, Data Hiding, Function Overloading.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=python+oop+classes+objects+inheritance+method+overriding+tutorial",
+            notesUrl: "https://www.geeksforgeeks.org/python-oops-concepts/"
+          },
+          {
+            id: "u6", num: 6,
+            title: "Files, Exceptions and Regular Expressions",
+            topics: "Text Files, Reading/Writing Files, Directories, Pickling, ZeroDivisionError, try-except-else, FileNotFoundError; Regular Expressions (Types, match function, Web Scraping using RegEx).",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=python+file+handling+try+except+regular+expressions+regex",
+            notesUrl: "https://docs.python.org/3/howto/regex.html"
+          }
         ]
       },
       {
@@ -1145,12 +1321,54 @@
         attPresent: 18, attDL: 1, attAbsent: 2, attCancelled: 0,
         caRule: "3 CAs (Best 1 of CA1 & CA2 + CA3 mandatory, 25% weight)",
         units: [
-          { id: "u1", num: 1, title: "Empathize Stage: Stakeholder Mapping & Ethnographic Inquiries", score: 90, status: "completed" },
-          { id: "u2", num: 2, title: "Field Observations (AEIOU Framework) & User Persona Synthesis", score: 85, status: "completed" },
-          { id: "u3", num: 3, title: "Define Stage: Grouping Findings, POV Statements & HMW Formulation", score: 80, status: "completed" },
-          { id: "u4", num: 4, title: "Ideate Stage: Crazy 8s, SCAMPER & Weighted Idea Screening Matrix", score: 75, status: "completed" },
-          { id: "u5", num: 5, title: "Prototype Stage: Paper Wireframes to Digital Interactive MVP", score: 85, status: "completed" },
-          { id: "u6", num: 6, title: "Test Stage: Silent Testing, Feedback Capture Matrix & Iterative Fixes", score: 40, status: "pending" }
+          {
+            id: "u1", num: 1,
+            title: "Foundations of Learning, Creativity & Design Thinking",
+            topics: "Brain Processing Dynamics (Focused & Diffuse Modes), Learning Frameworks & VARK Model, Functional Fixedness & Cognitive Blocks, Creativity/Invention/Innovation; Stanford d.school & IDEO Human-Centred Design Frameworks, Global Case Studies.",
+            mastery: "strong", score: 90, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=design+thinking+stanford+dschool+ideo+focused+diffuse+mode+VARK",
+            notesUrl: "https://www.interaction-design.org/literature/topics/design-thinking"
+          },
+          {
+            id: "u2", num: 2,
+            title: "Empathy, Observation and Problem Identification",
+            topics: "Computational Empathy, Qualitative & Quantitative User Research, Field Observation & AEIOU Framework, User Interviews; Explicit & Implicit Needs, Pain Points, User Personas & Target Archetypes, Empathy Mapping & Insights.",
+            mastery: "strong", score: 85, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=AEIOU+framework+empathy+mapping+user+personas+design+thinking",
+            notesUrl: "https://www.interaction-design.org/literature/article/empathy-map-why-and-how-to-use-it"
+          },
+          {
+            id: "u3", num: 3,
+            title: "Ideation and Creative Problem Solving",
+            topics: "Convergent & Divergent Thinking, Brainstorming, SCAMPER Technique, Mind Mapping & Reverse Thinking; Idea Organisation & Clustering, Feasibility & Relevance Analysis, Idea Screening Matrices & Prioritisation.",
+            mastery: "strong", score: 80, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=SCAMPER+technique+convergent+divergent+thinking+idea+screening+matrix",
+            notesUrl: "https://www.interaction-design.org/literature/article/learn-how-to-use-the-best-ideation-methods-scamper"
+          },
+          {
+            id: "u4", num: 4,
+            title: "Product Design and Prototyping",
+            topics: "Prototyping Philosophy & Rapid Learning, Low-Fidelity & High-Fidelity Prototypes, Paper Prototyping, Storyboarding User Interactions; Digital Wireframing Rules & Conventions, User Flows, Core Product Features & MVP.",
+            mastery: "neutral", score: 65, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=paper+prototyping+wireframing+MVP+user+flows+design+thinking",
+            notesUrl: "https://www.interaction-design.org/literature/topics/prototyping"
+          },
+          {
+            id: "u5", num: 5,
+            title: "Testing, Validation and Customer Experience",
+            topics: "Neutral User Testing, Task Scenarios, Show Don't Tell Testing, Feedback Capture Matrix; Customer Experience & Journey Mapping, User Touchpoints & Pain Points, Software Usability, Navigation & Accessibility.",
+            mastery: "neutral", score: 65, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=usability+testing+feedback+capture+matrix+customer+journey+mapping",
+            notesUrl: "https://www.nngroup.com/articles/usability-testing-101/"
+          },
+          {
+            id: "u6", num: 6,
+            title: "Innovation Project, Re-Design & Presentation",
+            topics: "Design Iteration, User Feedback Analysis, Design Refactoring & Re-Design, Strategic Pivoting; High-Impact Product Presentation, NABC Model, Elevator Pitching, Technical Design Case Study & Final Presentation.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=NABC+model+elevator+pitch+design+thinking+case+study+presentation",
+            notesUrl: "https://www.sri.com/hoi/nabc-value-proposition-method/"
+          }
         ]
       },
       {
@@ -1168,12 +1386,54 @@
         attPresent: 20, attDL: 1, attAbsent: 3, attCancelled: 1,
         caRule: "3 CAs (Best 2 of 3 counted out of 30, 25% weight)",
         units: [
-          { id: "u1", num: 1, title: "Introduction to Engineering Drawing, Scales & AutoCAD Basics", score: 75, status: "completed" },
-          { id: "u2", num: 2, title: "Orthographic Projections of Points, Lines & 2D Geometries", score: 65, status: "completed" },
-          { id: "u3", num: 3, title: "Orthographic Projections: First-Angle & Third-Angle Systems", score: 50, status: "pending" },
-          { id: "u4", num: 4, title: "Sectional Views: Full, Half & Offset Sections in AutoCAD", score: 55, status: "pending" },
-          { id: "u5", num: 5, title: "Isometric Projections of Prisms, Pyramids & 3D Solids", score: 70, status: "completed" },
-          { id: "u6", num: 6, title: "Development of Surfaces of Prisms, Cones & 3D Modeling", score: 60, status: "pending" }
+          {
+            id: "u1", num: 1,
+            title: "Introduction to Engineering Drawing",
+            topics: "Drawing Instruments, Line Types, Dimensioning, Single Stroke Vertical Gothic Letter Writing, Plain & Diagonal Scales; AutoCAD Interface: Units, Limits, Navigation, OSNAP, Ortho, UCS, F-Keys.",
+            mastery: "strong", score: 85, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=engineering+drawing+plain+diagonal+scales+autocad+interface+osnap+ucs",
+            notesUrl: "https://www.sanfoundry.com/engineering-drawing-questions-answers/"
+          },
+          {
+            id: "u2", num: 2,
+            title: "Projection of Points and Lines",
+            topics: "Concept of Traces; AutoCAD Commands: Line, Circle, Arc, Polyline, Dimensioning Style; Principles of Quadrants & Orthographic Projections of Points and Lines (Parallel, Perpendicular & Inclined to One Plane), Rectangle, Polygon, Ellipse.",
+            mastery: "neutral", score: 65, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=tikle+academy+projection+of+points+and+lines+autocad+commands",
+            notesUrl: "https://www.geeksforgeeks.org/orthographic-projection-in-engineering-drawing/"
+          },
+          {
+            id: "u3", num: 3,
+            title: "Orthographic Projections",
+            topics: "First and Third Angle Projection Systems; AutoCAD 2D Commands: Linetype & Properties, Move, Rotate, Trim, Copy, Erase, Mirror, Scale, Fillet, Chamfer, Array; Hands-on Practice on 2D Drawings.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=tikle+academy+orthographic+projections+first+third+angle+autocad+2d",
+            notesUrl: "https://knowledge.autodesk.com/support/autocad"
+          },
+          {
+            id: "u4", num: 4,
+            title: "Sectional Views",
+            topics: "Full, Half and Offset Sectional Views in First & Third Angle Projection Systems; AutoCAD 2D Commands: Stretch, Explode, Offset, Extend, Join, Region, Break, Hatch, Hatch-Edit.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=sectional+views+engineering+drawing+autocad+hatch+offset+stretch",
+            notesUrl: "https://www.sanfoundry.com/engineering-drawing-questions-answers-sectional-views/"
+          },
+          {
+            id: "u5", num: 5,
+            title: "Isometric Views",
+            topics: "Terminology, Isometric Scale, Isometric Views of Prisms, Pyramids & One Object on Other, Dimensioning; AutoCAD 3D Commands: 3P UCS Rotation, Standard Shapes, Extrude, Revolve, Presspull.",
+            mastery: "strong", score: 80, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=tikle+academy+isometric+views+autocad+3d+extrude+revolve+presspull",
+            notesUrl: "https://www.sanfoundry.com/engineering-drawing-questions-answers-isometric-projection/"
+          },
+          {
+            id: "u6", num: 6,
+            title: "Development of Surfaces",
+            topics: "Development Methods, Surface Development of Regular and Truncated Prisms & Pyramids; AutoCAD 3D Commands: Subtract, Union, Orbit, Visual Styles & 3D Drawings.",
+            mastery: "neutral", score: 65, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=tikle+academy+development+of+surfaces+prism+pyramid+autocad+3d",
+            notesUrl: "https://www.sanfoundry.com/engineering-drawing-questions-answers-development-surfaces/"
+          }
         ]
       },
       {
@@ -1191,24 +1451,82 @@
         attPresent: 18, attDL: 0, attAbsent: 6, attCancelled: 0,
         caRule: "3 CAs (Best 2 of 3 counted out of 30, 25% weight)",
         units: [
-          { id: "u1", num: 1, title: "Linear Algebra: Rank, Eigenvalues, Eigenvectors & Cayley-Hamilton", score: 65, status: "completed" },
-          { id: "u2", num: 2, title: "Differential & Integral Calculus: Higher-Order Derivatives & Integrals", score: 55, status: "completed" },
-          { id: "u3", num: 3, title: "Applications of Derivatives: Mean Value Theorems & L'Hospital's Rule", score: 30, status: "pending" },
-          { id: "u4", num: 4, title: "Multivariate Functions: Partial Differentiation & Euler's Theorem", score: 45, status: "pending" },
-          { id: "u5", num: 5, title: "Multivariable Integration: Double, Triple Integrals & Applications", score: 25, status: "pending" },
-          { id: "u6", num: 6, title: "Fourier Series: Periodic Functions, Euler's Formula & Half-Range", score: 40, status: "pending" }
+          {
+            id: "u1", num: 1,
+            title: "Matrix Methods and Linear Systems",
+            topics: "Review & Elementary Operations of Matrices, Rank, Linear Dependence & Independence of Vectors, Linear Systems of Equations, Inverse of Matrices, Eigenvalues & Eigenvectors, Properties & Cayley-Hamilton Theorem.",
+            mastery: "neutral", score: 65, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=gajendra+purohit+matrices+rank+eigenvalues+cayley+hamilton+theorem",
+            notesUrl: "https://www.geeksforgeeks.org/engineering-mathematics-tutorials/"
+          },
+          {
+            id: "u2", num: 2,
+            title: "Differential Calculus and Its Applications",
+            topics: "Derivatives of Standard, Parametric, Implicit & Logarithmic Functions, Higher Order Derivatives, Rolle's Theorem, Mean Value Theorems, Taylor's & Maclaurin's Theorems, Indeterminate Forms, L'Hospital's Rule, Maxima & Minima.",
+            mastery: "neutral", score: 65, status: "completed",
+            ytUrl: "https://www.youtube.com/results?search_query=gajendra+purohit+rolle+mean+value+theorem+taylor+lhospital+maxima+minima",
+            notesUrl: "https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx"
+          },
+          {
+            id: "u3", num: 3,
+            title: "Fundamentals of Integral Calculus",
+            topics: "General Rules of Integration, Integration by Substitution, Integration by Parts, Integration by Partial Fraction, Properties of Definite Integrals.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=gajendra+purohit+integration+by+parts+partial+fraction+definite+integrals",
+            notesUrl: "https://tutorial.math.lamar.edu/Classes/CalcII/IntegrationTechniques.aspx"
+          },
+          {
+            id: "u4", num: 4,
+            title: "Multivariate Differentiation",
+            topics: "Limits and Continuity, Partial Derivatives & Total Derivative, Chain Rule, Euler's Theorem for Homogeneous Functions, Maxima & Minima for Two Variables, Lagrange Method of Multipliers.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=gajendra+purohit+partial+differentiation+euler+theorem+lagrange+multipliers",
+            notesUrl: "https://tutorial.math.lamar.edu/Classes/CalcIII/PartialDerivatives.aspx"
+          },
+          {
+            id: "u5", num: 5,
+            title: "Multivariable Integration and Applications",
+            topics: "Double Integrals, Change of Order of Integration, Triple Integrals, Change of Variables, Application of Double & Triple Integrals to Calculate Area and Volume.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=gajendra+purohit+double+triple+integrals+change+of+order+area+volume",
+            notesUrl: "https://tutorial.math.lamar.edu/Classes/CalcIII/MultipleIntegrals.aspx"
+          },
+          {
+            id: "u6", num: 6,
+            title: "Introduction to Fourier Series",
+            topics: "Introduction & Euler's Formulae, Conditions for Fourier Expansion & Points of Discontinuity, Change of Interval, Even and Odd Functions, Half-Range Series.",
+            mastery: "weak", score: 35, status: "pending",
+            ytUrl: "https://www.youtube.com/results?search_query=gajendra+purohit+fourier+series+euler+formula+even+odd+half+range",
+            notesUrl: "https://www.geeksforgeeks.org/fourier-series-in-engineering-mathematics/"
+          }
         ]
       }
     ];
 
-    let currentUser = JSON.parse(localStorage.getItem('coursepilot_auth_user')) || {
-      name: "Abhishek Kumar Jha",
-      regNo: "12627095",
-      password: "ajha24@1398",
-      section: "K4P26NY",
-      programme: "B.Tech CSE",
-      isLoggedIn: true
-    };
+    const DEVICE_USERS_KEY = 'coursepilot_device_users_v1';
+    const ACTIVE_SESSION_KEY = 'coursepilot_active_session_v1';
+
+    function getDeviceUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(DEVICE_USERS_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveDeviceUsers(users) {
+      localStorage.setItem(DEVICE_USERS_KEY, JSON.stringify(users));
+    }
+
+    function findAccountCredentials(regNo, password) {
+      const preExisting = authorizedUsers.find(u => u.regNo === regNo && u.password === password);
+      if (preExisting) return { ...preExisting, isNewDeviceUser: false };
+      const localUser = getDeviceUsers().find(u => u.regNo === regNo && u.password === password);
+      if (localUser) return { ...localUser, isNewDeviceUser: true };
+      return null;
+    }
+
+    let currentUser = JSON.parse(localStorage.getItem(ACTIVE_SESSION_KEY)) || null;
 
     function getRealWorldToday() {
       const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -1246,57 +1564,104 @@
       ]
     };
 
-    let appState = JSON.parse(localStorage.getItem('coursepilot_state_v5')) || {
-      currentDay: getRealWorldToday(),
-      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      courses: initialAcademicCourses,
-      dailyAttendanceLogs: {},
-      ...JSON.parse(JSON.stringify(defaultPlannerData))
-    };
-
-    if (!appState.lifestyleMode) appState.lifestyleMode = defaultPlannerData.lifestyleMode;
-    if (!appState.freeTimeBudget) appState.freeTimeBudget = defaultPlannerData.freeTimeBudget;
-    if (!appState.commuteMinutes) appState.commuteMinutes = defaultPlannerData.commuteMinutes;
-    if (!appState.mealReminders) appState.mealReminders = JSON.parse(JSON.stringify(defaultPlannerData.mealReminders));
-    if (!appState.assignments) appState.assignments = JSON.parse(JSON.stringify(defaultPlannerData.assignments));
-    if (!appState.plannerTasks) appState.plannerTasks = JSON.parse(JSON.stringify(defaultPlannerData.plannerTasks));
-    if (!appState.habits) appState.habits = JSON.parse(JSON.stringify(defaultPlannerData.habits));
-
-    if (!sessionStorage.getItem('coursepilot_user_day_override')) {
-      appState.currentDay = getRealWorldToday();
+    function createFreshAppState(lifestyleMode) {
+      return {
+        currentDay: getRealWorldToday(),
+        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        courses: JSON.parse(JSON.stringify(initialAcademicCourses)),
+        dailyAttendanceLogs: {},
+        ...JSON.parse(JSON.stringify(defaultPlannerData)),
+        lifestyleMode: lifestyleMode || "hosteller"
+      };
     }
 
-    if (appState && appState.courses) {
-      initialAcademicCourses.forEach(initC => {
-        let existing = appState.courses.find(c => c.code === initC.code);
-        if (existing) {
-          existing.credits = initC.credits;
-          existing.caRule = initC.caRule;
-          existing.caMax = initC.caMax;
-          existing.mttMax = initC.mttMax;
-          existing.mttWeight = initC.mttWeight;
-          existing.ettMax = initC.ettMax;
-          existing.ettWeight = initC.ettWeight;
-          if (existing.targetAtt === undefined) existing.targetAtt = 85;
-          if (existing.mttPending === undefined) existing.mttPending = initC.mttPending;
-          if (existing.ettPending === undefined) existing.ettPending = initC.ettPending;
-          if (existing.ett2Pending === undefined) existing.ett2Pending = initC.ett2Pending;
-          if (initC.code === 'INT108' && existing.ca1 > 20) {
-            existing.ca1 = 18; existing.ca2 = 17; existing.ca3 = 19;
+    function getUserStorageKey(regNo) {
+      return regNo ? `coursepilot_user_data_${regNo}` : 'coursepilot_state_v5';
+    }
+
+    function normalizeAppState(stateObj) {
+      if (!stateObj) return createFreshAppState("hosteller");
+      if (!stateObj.lifestyleMode) stateObj.lifestyleMode = defaultPlannerData.lifestyleMode;
+      if (!stateObj.freeTimeBudget) stateObj.freeTimeBudget = defaultPlannerData.freeTimeBudget;
+      if (!stateObj.commuteMinutes) stateObj.commuteMinutes = defaultPlannerData.commuteMinutes;
+      if (!stateObj.mealReminders) stateObj.mealReminders = JSON.parse(JSON.stringify(defaultPlannerData.mealReminders));
+      if (!stateObj.assignments) stateObj.assignments = JSON.parse(JSON.stringify(defaultPlannerData.assignments));
+      if (!stateObj.plannerTasks) stateObj.plannerTasks = JSON.parse(JSON.stringify(defaultPlannerData.plannerTasks));
+      if (!stateObj.habits) stateObj.habits = JSON.parse(JSON.stringify(defaultPlannerData.habits));
+      if (!stateObj.dailyAttendanceLogs) stateObj.dailyAttendanceLogs = {};
+      if (!sessionStorage.getItem('coursepilot_user_day_override')) {
+        stateObj.currentDay = getRealWorldToday();
+      }
+      if (!Array.isArray(stateObj.courses)) {
+        stateObj.courses = JSON.parse(JSON.stringify(initialAcademicCourses));
+      } else {
+        initialAcademicCourses.forEach(initC => {
+          let existing = stateObj.courses.find(c => c.code === initC.code);
+          if (existing) {
+            existing.credits = initC.credits;
+            existing.caRule = initC.caRule;
+            existing.caMax = initC.caMax;
+            existing.mttMax = initC.mttMax;
+            existing.mttWeight = initC.mttWeight;
+            existing.ettMax = initC.ettMax;
+            existing.ettWeight = initC.ettWeight;
+            if (existing.targetAtt === undefined) existing.targetAtt = 85;
+            if (existing.mttPending === undefined) existing.mttPending = initC.mttPending;
+            if (existing.ettPending === undefined) existing.ettPending = initC.ettPending;
+            if (existing.ett2Pending === undefined) existing.ett2Pending = initC.ett2Pending;
+            if (initC.code === 'INT108' && existing.ca1 > 20) {
+              existing.ca1 = 18; existing.ca2 = 17; existing.ca3 = 19;
+            }
+            existing.units = initC.units.map(initU => {
+              const oldU = (existing.units || []).find(u => u.id === initU.id || u.num === initU.num);
+              const mastery = oldU && oldU.mastery ? oldU.mastery : initU.mastery;
+              const score = mastery === 'weak' ? 35 : (mastery === 'strong' ? 90 : (oldU && oldU.score ? oldU.score : initU.score));
+              return {
+                ...initU,
+                mastery,
+                score,
+                status: mastery === 'strong' ? 'completed' : (oldU && oldU.status ? oldU.status : initU.status)
+              };
+            });
+          } else {
+            stateObj.courses.push(JSON.parse(JSON.stringify(initC)));
           }
-        } else {
-          appState.courses.push(initC);
-        }
-      });
+        });
+      }
+      return stateObj;
     }
+
+    function loadUserAppState(regNo, fallbackLifestyle) {
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem(getUserStorageKey(regNo)));
+      } catch (e) {
+        saved = null;
+      }
+      if (!saved) {
+        saved = createFreshAppState(fallbackLifestyle);
+        localStorage.setItem(getUserStorageKey(regNo), JSON.stringify(saved));
+      }
+      return normalizeAppState(saved);
+    }
+
+    let appState = currentUser && currentUser.isLoggedIn
+      ? loadUserAppState(currentUser.regNo, currentUser.lifestyleMode)
+      : createFreshAppState("hosteller");
 
     function saveState() {
-      localStorage.setItem('coursepilot_state_v5', JSON.stringify(appState));
+      if (currentUser && currentUser.isLoggedIn) {
+        localStorage.setItem(getUserStorageKey(currentUser.regNo), JSON.stringify(appState));
+      }
       renderApp();
     }
 
     function saveUserState() {
-      localStorage.setItem('coursepilot_auth_user', JSON.stringify(currentUser));
+      if (currentUser && currentUser.isLoggedIn) {
+        localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(currentUser));
+      } else {
+        localStorage.removeItem(ACTIVE_SESSION_KEY);
+      }
       updateUserHeader();
     }
 
@@ -1588,86 +1953,162 @@
       document.getElementById('cgpa-target-insight').innerText = insight;
     }
 
+    function showAuthFeedback(msg, isError) {
+      const box = document.getElementById('auth-feedback-msg');
+      if (!box) return;
+      box.className = `p-3 rounded-xl text-xs font-bold flex items-center gap-2 ${
+        isError
+          ? 'bg-rose-500/20 border border-rose-500/50 text-rose-300'
+          : 'bg-emerald-500/20 border border-emerald-500/50 text-emerald-300'
+      }`;
+      box.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-xmark' : 'fa-circle-check'} text-sm"></i><span>${escapeHtml(msg)}</span>`;
+      box.classList.remove('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      const loginBtn = document.getElementById('auth-tab-login');
+      const signupBtn = document.getElementById('auth-tab-signup');
+      const loginForm = document.getElementById('auth-form-login');
+      const signupForm = document.getElementById('auth-form-signup');
+      const fb = document.getElementById('auth-feedback-msg');
+      if (fb) fb.classList.add('hidden');
+
+      if (tab === 'signup') {
+        loginBtn.className = 'flex-1 py-2.5 rounded-lg text-slate-400 hover:text-white transition';
+        signupBtn.className = 'flex-1 py-2.5 rounded-lg bg-emerald-600 text-white shadow transition';
+        loginForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+      } else {
+        loginBtn.className = 'flex-1 py-2.5 rounded-lg bg-brand-600 text-white shadow transition';
+        signupBtn.className = 'flex-1 py-2.5 rounded-lg text-slate-400 hover:text-white transition';
+        signupForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+      }
+    }
+
     function fillAuthProfile(reg, pass) {
+      switchAuthTab('login');
       document.getElementById('login-reg').value = reg;
       document.getElementById('login-pass').value = pass;
-      document.getElementById('login-error-msg').classList.add('hidden');
+      const fb = document.getElementById('auth-feedback-msg');
+      if (fb) fb.classList.add('hidden');
+    }
+
+    function enterPortalForUser(userObj) {
+      currentUser = {
+        name: userObj.name,
+        regNo: userObj.regNo,
+        section: userObj.section || "K4P26NY",
+        programme: userObj.programme || "B.Tech CSE",
+        lifestyleMode: userObj.lifestyleMode || "hosteller",
+        isLoggedIn: true
+      };
+      appState = loadUserAppState(currentUser.regNo, currentUser.lifestyleMode);
+      saveUserState();
+      renderAuthGate();
+      switchTab('app');
+      renderCoursesView();
+      renderCgpaCalculator();
+      renderExamHub();
     }
 
     function handleLoginSubmit() {
       const reg = document.getElementById('login-reg').value.trim();
       const pass = document.getElementById('login-pass').value.trim();
-      const errorDiv = document.getElementById('login-error-msg');
+      if (!reg || !pass) {
+        showAuthFeedback("Please enter both Registration ID and Password.", true);
+        return;
+      }
 
-      const matched = authorizedUsers.find(u => u.regNo === reg && u.password === pass);
-
+      const matched = findAccountCredentials(reg, pass);
       if (matched) {
-        errorDiv.classList.add('hidden');
-        currentUser = {
-          name: matched.name,
-          regNo: matched.regNo,
-          password: matched.password,
-          section: matched.section,
-          programme: matched.programme,
-          isLoggedIn: true
-        };
-        saveUserState();
-        closeLoginModal();
-        alert(`Welcome, ${matched.name}! Authenticated with section ${matched.section}.`);
+        const fb = document.getElementById('auth-feedback-msg');
+        if (fb) fb.classList.add('hidden');
+        enterPortalForUser(matched);
       } else {
-        errorDiv.classList.remove('hidden');
+        showAuthFeedback("Invalid Registration ID or wrong password.", true);
+      }
+    }
+
+    function handleSignupSubmit() {
+      const name = document.getElementById('signup-name').value.trim();
+      const regNo = document.getElementById('signup-reg').value.trim();
+      const section = (document.getElementById('signup-section').value.trim() || "K4P26NY").toUpperCase();
+      const programme = document.getElementById('signup-prog').value.trim() || "B.Tech CSE";
+      const lifestyleMode = document.getElementById('signup-lifestyle').value || "hosteller";
+      const password = document.getElementById('signup-pass').value.trim();
+
+      if (!name || !regNo || password.length < 4) {
+        showAuthFeedback("Enter your name, Registration ID, and a password of at least 4 characters.", true);
+        return;
+      }
+
+      const existsGlobal = authorizedUsers.some(u => u.regNo === regNo);
+      const deviceUsers = getDeviceUsers();
+      const existsLocal = deviceUsers.some(u => u.regNo === regNo);
+      if (existsGlobal || existsLocal) {
+        showAuthFeedback("This Registration ID already exists on this device. Please use Student Login.", true);
+        return;
+      }
+
+      const newUser = { name, regNo, section, programme, lifestyleMode, password };
+      deviceUsers.push(newUser);
+      saveDeviceUsers(deviceUsers);
+
+      document.getElementById('signup-name').value = '';
+      document.getElementById('signup-reg').value = '';
+      document.getElementById('signup-pass').value = '';
+
+      enterPortalForUser(newUser);
+    }
+
+    function renderAuthGate() {
+      const authPage = document.getElementById('auth-portal-page');
+      const appShell = document.getElementById('app-shell');
+      if (currentUser && currentUser.isLoggedIn) {
+        if (authPage) authPage.classList.add('hidden');
+        if (appShell) appShell.classList.remove('hidden');
+      } else {
+        if (authPage) authPage.classList.remove('hidden');
+        if (appShell) appShell.classList.add('hidden');
       }
     }
 
     function updateUserHeader() {
       const authContainer = document.getElementById('header-user-auth');
-      
-      if (currentUser.isLoggedIn) {
+      const secBadge = document.getElementById('header-section-badge');
+      if (secBadge && currentUser) secBadge.innerText = currentUser.section || 'K4P26NY';
+      if (!authContainer) return;
+
+      if (currentUser && currentUser.isLoggedIn) {
         const initials = currentUser.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
         authContainer.innerHTML = `
           <div class="text-right hidden sm:block">
-            <p class="text-xs font-bold text-white">${currentUser.name}</p>
-            <p class="text-[10px] text-slate-400 font-mono">${currentUser.regNo} · ${currentUser.section}</p>
+            <p class="text-xs font-bold text-white">${escapeHtml(currentUser.name)}</p>
+            <p class="text-[10px] text-slate-400 font-mono">${escapeHtml(currentUser.regNo)} · ${escapeHtml(currentUser.section)}</p>
           </div>
-          <button onclick="openLoginModal()" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 border border-brand-500/40 flex items-center justify-center text-white font-extrabold text-xs shadow-md" title="Switch User">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 border border-brand-500/40 flex items-center justify-center text-white font-extrabold text-xs shadow-md" title="${escapeHtml(currentUser.name)}">
             ${initials}
-          </button>
-          <button onclick="handleSignOut()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500 hover:text-white text-rose-400 text-xs font-bold transition flex items-center gap-1 border border-rose-500/30" title="Sign Out">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            <span class="hidden md:inline">Sign Out</span>
-          </button>
-        `;
-      } else {
-        authContainer.innerHTML = `
-          <div class="text-right hidden sm:block">
-            <p class="text-xs font-semibold text-slate-400">Guest</p>
-            <p class="text-[10px] text-amber-400">Signed Out</p>
           </div>
-          <button onclick="openLoginModal()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-brand-600/30">
-            <i class="fa-solid fa-lock"></i>
-            <span>Sign In</span>
+          <button onclick="handleSignOut()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500 hover:text-white text-rose-400 text-xs font-bold transition flex items-center gap-1 border border-rose-500/30" title="Log Out">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span class="hidden md:inline">Log Out</span>
           </button>
         `;
+        const ctxEl = document.getElementById('chat-student-context');
+        if (ctxEl) ctxEl.innerText = `Context-Aware for ${currentUser.name} (${currentUser.section})`;
+      } else {
+        authContainer.innerHTML = '';
       }
-
-      document.getElementById('chat-student-context').innerText = `Context-Aware for ${currentUser.name} (${currentUser.section})`;
     }
 
     function handleSignOut() {
-      currentUser.isLoggedIn = false;
+      currentUser = null;
       saveUserState();
-      openLoginModal();
-    }
-
-    function openLoginModal() {
-      document.getElementById('login-reg').value = currentUser.regNo || '';
-      document.getElementById('login-pass').value = currentUser.password || '';
-      document.getElementById('login-error-msg').classList.add('hidden');
-      document.getElementById('modal-login').classList.remove('hidden');
-    }
-
-    function closeLoginModal() {
-      document.getElementById('modal-login').classList.add('hidden');
+      renderAuthGate();
+      switchAuthTab('login');
+      document.getElementById('login-reg').value = '';
+      document.getElementById('login-pass').value = '';
     }
 
     function calculateCourseAttendance(c) {
@@ -1741,7 +2182,7 @@
     }
 
     function switchTab(tabId) {
-      ['view-app', 'view-planner', 'view-courses', 'view-cgpa', 'view-exams', 'view-slides', 'view-report'].forEach(id => {
+      ['view-app', 'view-planner', 'view-courses', 'view-cgpa', 'view-exams', 'view-report'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -1776,11 +2217,6 @@
         document.getElementById('tab-btn-exams').classList.add('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/30');
         document.getElementById('tab-btn-exams').classList.remove('text-slate-300', 'hover:bg-slate-800');
         renderExamHub();
-      } else if (tabId === 'slides') {
-        document.getElementById('view-slides').classList.remove('hidden');
-        document.getElementById('tab-btn-slides').classList.add('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/30');
-        document.getElementById('tab-btn-slides').classList.remove('text-slate-300', 'hover:bg-slate-800');
-        renderSlide();
       } else if (tabId === 'report') {
         document.getElementById('view-report').classList.remove('hidden');
         document.getElementById('tab-btn-report').classList.add('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/30');
@@ -2320,6 +2756,41 @@
       }).join('');
     }
 
+    let expandedExamSyllabi = { "MTH165": true, "CSE326": true };
+
+    function toggleExamSyllabus(courseCode) {
+      expandedExamSyllabi[courseCode] = !expandedExamSyllabi[courseCode];
+      renderExamHub();
+    }
+
+    function setUnitMastery(courseCode, unitId, mastery) {
+      const course = appState.courses.find(c => c.code === courseCode);
+      if (!course) return;
+      const unit = (course.units || []).find(u => u.id === unitId);
+      if (!unit) return;
+
+      unit.mastery = unit.mastery === mastery ? 'neutral' : mastery;
+      if (unit.mastery === 'weak') {
+        unit.score = 35;
+        unit.status = 'pending';
+      } else if (unit.mastery === 'strong') {
+        unit.score = 90;
+        unit.status = 'completed';
+      } else {
+        unit.score = 65;
+      }
+
+      saveState();
+      renderExamHub();
+      renderCoursesView();
+      if (!document.getElementById('view-planner').classList.contains('hidden')) {
+        renderPlannerView();
+      } else {
+        renderSmartSuggestions();
+        renderPlannerWeakUnits();
+      }
+    }
+
     function renderExamHub() {
       const container = document.getElementById('exam-cards-container');
       
@@ -2330,13 +2801,21 @@
 
       container.innerHTML = appState.courses.map(c => {
         const sc = calculateCourseScaledScore(c);
+        const units = c.units || [];
+        const weakCount = units.filter(u => u.mastery === 'weak' || u.score < 50).length;
+        const strongCount = units.filter(u => u.mastery === 'strong' || u.score >= 80).length;
+        const isExpanded = !!expandedExamSyllabi[c.code];
 
         return `
           <div class="glass-card rounded-2xl p-6 border ${c.daysToExam <= 5 ? 'border-rose-500/60 bg-rose-950/10' : 'border-slate-800'} space-y-4">
             <div class="flex items-center justify-between">
               <div>
-                <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-brand-500/20 text-brand-400 border border-brand-500/30">${c.code}</span>
-                <h3 class="text-base font-bold text-white mt-1">${c.title}</h3>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-brand-500/20 text-brand-400 border border-brand-500/30">${c.code}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">${weakCount} Weak</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${strongCount} Strong</span>
+                </div>
+                <h3 class="text-base font-bold text-white mt-1.5">${c.title}</h3>
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-extrabold ${c.daysToExam <= 5 ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 animate-pulse' : 'bg-slate-800 text-slate-300'}">
                 <i class="fa-solid fa-clock mr-1"></i> ${c.daysToExam} Days Left
@@ -2377,12 +2856,62 @@
               </div>
             `}
 
-            <div class="flex items-center justify-between text-xs pt-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1 border-t border-slate-800/70">
               <span class="text-slate-300">Predicted Score: <strong class="text-white">${sc.totalScore}%</strong> (<span class="text-emerald-400 font-bold">${sc.grade}</span>)</span>
-              <button onclick="askAiResourcesForCourse('${c.code}', '${c.title}')" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
-                <i class="fa-solid fa-graduation-cap"></i> Practice Resources
+              <button onclick="toggleExamSyllabus('${c.code}')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-bold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Practice Resources (${units.length} Units)</span>
+                <i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-[10px]"></i>
               </button>
             </div>
+
+            ${isExpanded ? `
+              <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-brand-300 uppercase tracking-wider">Unit-Wise Syllabus &amp; Practice Resources</span>
+                  <span class="text-slate-400">Tick Weak / Strong → auto-syncs Smart Planner</span>
+                </div>
+                <div class="space-y-2.5 max-h-96 overflow-y-auto custom-scroll pr-1">
+                  ${units.map(u => {
+                    const isWeak = u.mastery === 'weak' || (!u.mastery && u.score < 50);
+                    const isStrong = u.mastery === 'strong' || (!u.mastery && u.score >= 80);
+                    const ytHref = u.ytUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(c.code + ' ' + u.title)}`;
+                    const notesHref = u.notesUrl || `https://www.google.com/search?q=${encodeURIComponent(c.code + ' ' + u.title + ' notes')}`;
+                    return `
+                      <div class="p-3 rounded-xl bg-slate-950/80 border ${isWeak ? 'border-rose-500/50' : (isStrong ? 'border-emerald-500/40' : 'border-slate-800')} space-y-2 text-xs">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                          <div class="flex-1 min-w-[180px]">
+                            <span class="text-[10px] font-mono font-bold text-brand-400">UNIT ${u.num}</span>
+                            <h4 class="font-bold text-white leading-snug">${escapeHtml(u.title)}</h4>
+                          </div>
+                          <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <button onclick="setUnitMastery('${c.code}', '${u.id}', 'weak')" class="px-2 py-1 rounded-lg text-[10px] font-bold transition border ${
+                              isWeak ? 'bg-rose-600 text-white border-rose-500 shadow' : 'bg-slate-900 hover:bg-slate-800 text-rose-300 border-slate-700'
+                            }">
+                              ${isWeak ? '✓ Weak' : 'Weak'}
+                            </button>
+                            <button onclick="setUnitMastery('${c.code}', '${u.id}', 'strong')" class="px-2 py-1 rounded-lg text-[10px] font-bold transition border ${
+                              isStrong ? 'bg-emerald-600 text-white border-emerald-500 shadow' : 'bg-slate-900 hover:bg-slate-800 text-emerald-300 border-slate-700'
+                            }">
+                              ${isStrong ? '✓ Strong' : 'Strong'}
+                            </button>
+                          </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(u.topics || u.title)}</p>
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                          <a href="${ytHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-[10px] font-bold transition">
+                            <i class="fa-brands fa-youtube"></i> Watch Unit Video
+                          </a>
+                          <a href="${notesHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-[10px] font-bold transition">
+                            <i class="fa-solid fa-book-open"></i> Open Study Notes
+                          </a>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
@@ -2923,8 +3452,68 @@
       const label = document.getElementById('free-time-val');
       if (badge) badge.innerText = `${appState.freeTimeBudget} min slot`;
       if (label) label.innerText = `${appState.freeTimeBudget} mins`;
-      localStorage.setItem('coursepilot_state_v5', JSON.stringify(appState));
+      saveState();
       renderSmartSuggestions();
+    }
+
+    function getWeakUnitsQueue() {
+      const list = [];
+      appState.courses.forEach(c => {
+        (c.units || []).forEach(u => {
+          const isWeak = u.mastery === 'weak' || (!u.mastery && u.score < 50);
+          if (isWeak) {
+            list.push({
+              courseCode: c.code,
+              courseTitle: c.title,
+              daysToExam: c.daysToExam || 14,
+              unit: u
+            });
+          }
+        });
+      });
+      return list.sort((a, b) => a.daysToExam - b.daysToExam || a.unit.num - b.unit.num);
+    }
+
+    function renderPlannerWeakUnits() {
+      const container = document.getElementById('planner-weak-units-panel');
+      if (!container) return;
+      const weakList = getWeakUnitsQueue();
+      if (weakList.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-5 rounded-xl bg-emerald-950/20 border border-emerald-500/30 text-center text-emerald-300 font-semibold">
+            <i class="fa-solid fa-circle-check mr-1.5"></i> All syllabus units are currently marked Strong or Neutral! Tick any unit as Weak in the Exams tab to prioritize it here.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = weakList.map(item => {
+        const ytHref = item.unit.ytUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(item.courseCode + ' ' + item.unit.title)}`;
+        const notesHref = item.unit.notesUrl || `https://www.google.com/search?q=${encodeURIComponent(item.courseCode + ' ' + item.unit.title + ' notes')}`;
+        return `
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-rose-500/40 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-mono font-bold text-[10px]">${item.courseCode} · UNIT ${item.unit.num}</span>
+                <span class="text-[10px] font-bold text-amber-400">Exam in ${item.daysToExam}d</span>
+              </div>
+              <h4 class="font-bold text-white text-xs leading-snug">${escapeHtml(item.unit.title)}</h4>
+              <p class="text-[11px] text-slate-400 line-clamp-2">${escapeHtml(item.unit.topics || item.unit.title)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <a href="${ytHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-[10px] font-bold transition">
+                <i class="fa-brands fa-youtube"></i> YouTube
+              </a>
+              <a href="${notesHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-[10px] font-bold transition">
+                <i class="fa-solid fa-book-open"></i> Notes
+              </a>
+              <button onclick="setUnitMastery('${item.courseCode}', '${item.unit.id}', 'strong')" class="ml-auto px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/30 text-[10px] font-bold transition">
+                ✓ Mark Strong
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderSmartSuggestions() {
@@ -2932,42 +3521,42 @@
       if (!box) return;
       const budget = Number(appState.freeTimeBudget || 90);
       const pendingAssign = (appState.assignments || []).filter(a => !a.done).sort((a, b) => a.dueDays - b.dueDays);
-      let weakestUnit = null;
-      let weakestCourse = null;
-      appState.courses.forEach(c => {
-        (c.units || []).forEach(u => {
-          if (!weakestUnit || u.score < weakestUnit.score) {
-            weakestUnit = u;
-            weakestCourse = c;
-          }
-        });
-      });
+      const weakList = getWeakUnitsQueue();
+      const topWeak = weakList[0] || null;
 
       const blockMins = Math.min(45, Math.max(20, Math.floor(budget * 0.5)));
       const breakMins = budget >= 60 ? 10 : 5;
 
       let suggestions = [];
-      if (pendingAssign.length > 0) {
+      if (topWeak) {
+        const ytHref = topWeak.unit.ytUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(topWeak.courseCode + ' ' + topWeak.unit.title)}`;
+        const notesHref = topWeak.unit.notesUrl || `https://www.google.com/search?q=${encodeURIComponent(topWeak.courseCode + ' ' + topWeak.unit.title)}`;
         suggestions.push({
-          tag: `PRIORITY 1 · DUE IN ${pendingAssign[0].dueDays}D`,
+          tag: `PRIORITY 1 · WEAK UNIT (${weakList.length} WEAK TOTAL)`,
           color: 'border-rose-500/40 bg-rose-950/20',
-          title: `Work on ${pendingAssign[0].course}: ${pendingAssign[0].title}`,
-          meta: `Allocate ${blockMins} mins now + ${breakMins}m break`
+          title: `Practice ${topWeak.courseCode} Unit ${topWeak.unit.num}: ${topWeak.unit.title}`,
+          meta: `Exam in ${topWeak.daysToExam} days · ${blockMins} mins focus + ${breakMins}m break`,
+          links: `<div class="flex items-center gap-2 pt-1.5">
+            <a href="${ytHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/30 text-[10px] font-bold"><i class="fa-brands fa-youtube"></i> Open Video</a>
+            <a href="${notesHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[10px] font-bold"><i class="fa-solid fa-book-open"></i> Open Notes</a>
+          </div>`
         });
       }
-      if (weakestUnit && weakestCourse) {
+      if (pendingAssign.length > 0) {
         suggestions.push({
-          tag: `PRIORITY 2 · WEAK UNIT (${weakestUnit.score}%)`,
+          tag: `PRIORITY 2 · ASSIGNMENT DUE IN ${pendingAssign[0].dueDays}D`,
           color: 'border-amber-500/40 bg-amber-950/20',
-          title: `Revise ${weakestCourse.code} Unit ${weakestUnit.num}: ${weakestUnit.title}`,
-          meta: `Exam in ${weakestCourse.daysToExam} days · ${Math.max(20, budget - blockMins - breakMins)} mins`
+          title: `Work on ${pendingAssign[0].course}: ${pendingAssign[0].title}`,
+          meta: `Allocate ${Math.max(20, budget - blockMins - breakMins)} mins`,
+          links: ''
         });
       }
       suggestions.push({
         tag: appState.lifestyleMode === 'dayscholar' ? 'LIFESTYLE · DAY SCHOLAR' : 'LIFESTYLE · HOSTELLER',
         color: 'border-emerald-500/40 bg-emerald-950/20',
         title: appState.lifestyleMode === 'dayscholar' ? 'Pack bag & prep tomorrow’s commute checklist' : 'Hydrate, stretch & sync mess/evening routine',
-        meta: '5–10 mins transition reset'
+        meta: '5–10 mins transition reset',
+        links: ''
       });
 
       box.innerHTML = suggestions.map(s => `
@@ -2975,6 +3564,7 @@
           <span class="text-[10px] font-mono font-bold text-amber-300">${s.tag}</span>
           <p class="text-xs font-bold text-white">${s.title}</p>
           <p class="text-[11px] text-slate-400">${s.meta}</p>
+          ${s.links || ''}
         </div>
       `).join('');
     }
@@ -3263,6 +3853,7 @@
       if (badge) badge.innerText = `${appState.freeTimeBudget || 90} min slot`;
       if (label) label.innerText = `${appState.freeTimeBudget || 90} mins`;
       renderSmartSuggestions();
+      renderPlannerWeakUnits();
       updateBreakTimerDisplay();
       renderAssignments();
       renderPlannerTasks();
@@ -3323,7 +3914,7 @@
         <div id="report-summary" class="space-y-4">
           <h3 class="text-xl font-extrabold text-white">CoursePilot · Your College Life, Organized in One Place</h3>
           <p class="text-slate-300">CoursePilot combines academic tracking (courses, attendance, CAs, assignments, timetable &amp; CGPA) with personal productivity (daily planner, free-time management, lifestyle personalization for Hostellers &amp; Day Scholars, habit tracking, and performance analytics) into one centralized student ecosystem.</p>
-          <p class="text-xs text-brand-400 font-bold">Open the 10-Slide PPT Deck or Smart Planner tab to explore every capability interactively.</p>
+          <p class="text-xs text-brand-400 font-bold">Open the Smart Planner or Exams Practice Resources tab to customize your weak/strong topics and study plan.</p>
         </div>
       `;
     }
@@ -3339,379 +3930,12 @@
       updateGlanceDashboard();
     }
 
-const slidesData = [
-      {
-        num: 1,
-        title: "Introducing CoursePilot",
-        subtitle: "Your College Life, Organized in One Place. · Tagline: One Student. One Dashboard. Complete Control.",
-        tag: "Slide 1 · The Introduction",
-        content: `
-          <div class="space-y-6 text-center max-w-3xl mx-auto py-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/20 text-brand-400 border border-brand-500/30 text-xs font-semibold">
-              <i class="fa-solid fa-compass"></i> One Student. One Dashboard. Complete Control.
-            </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">COURSEPILOT</h1>
-            <p class="text-base sm:text-lg text-slate-200 font-medium">
-              A smart student management platform that combines academic tracking with personal time management.
-            </p>
-            <p class="text-sm text-slate-300">
-              We bring your college activities, academic responsibilities, daily routine and productivity into one organized digital space.
-            </p>
-            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm font-semibold">
-              Our vision: Make student life more organized, productive and stress-free.
-            </div>
-          </div>
-        `
-      },
-      {
-        num: 2,
-        title: "College life is more than just attending classes.",
-        subtitle: "Why students struggle despite having information across multiple platforms",
-        tag: "Slide 2 · The Problem",
-        content: `
-          <div class="space-y-5 py-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-              <div class="glass-card p-4 rounded-xl border-rose-500/30 space-y-1.5">
-                <i class="fa-solid fa-calendar-xmark text-rose-400 text-base"></i>
-                <p class="font-bold text-white">Forgetting assignment &amp; submission deadlines</p>
-              </div>
-              <div class="glass-card p-4 rounded-xl border-amber-500/30 space-y-1.5">
-                <i class="fa-solid fa-chart-line text-amber-400 text-base"></i>
-                <p class="font-bold text-white">Losing track of attendance and academic progress</p>
-              </div>
-              <div class="glass-card p-4 rounded-xl border-brand-500/30 space-y-1.5">
-                <i class="fa-solid fa-book-open text-brand-400 text-base"></i>
-                <p class="font-bold text-white">Managing CAs, exams and multiple subjects</p>
-              </div>
-              <div class="glass-card p-4 rounded-xl border-indigo-500/30 space-y-1.5">
-                <i class="fa-solid fa-hourglass-half text-indigo-400 text-base"></i>
-                <p class="font-bold text-white">Wasting free time after college</p>
-              </div>
-              <div class="glass-card p-4 rounded-xl border-sky-500/30 space-y-1.5">
-                <i class="fa-solid fa-scale-unbalanced text-sky-400 text-base"></i>
-                <p class="font-bold text-white">Struggling to balance personal &amp; academic responsibilities</p>
-              </div>
-              <div class="glass-card p-4 rounded-xl border-purple-500/30 space-y-1.5">
-                <i class="fa-solid fa-layer-group text-purple-400 text-base"></i>
-                <p class="font-bold text-white">Using multiple platforms for different college activities</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-xl bg-rose-950/30 border border-rose-500/40 text-xs sm:text-sm text-rose-200 font-semibold text-center">
-              The real problem: Students have information everywhere, but no single system to manage their entire day.
-            </div>
-          </div>
-        `
-      },
-      {
-        num: 3,
-        title: "Two powerful concepts. One smart platform.",
-        subtitle: "Together, they create a centralized student ecosystem.",
-        tag: "Slide 3 · Our Solution",
-        content: `
-          <div class="space-y-4 py-3">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-              <div class="glass-card p-5 rounded-2xl border-brand-500/30 space-y-3">
-                <span class="px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 font-bold text-[11px] inline-block">CoursePilot — Academic Management</span>
-                <ul class="space-y-2 text-slate-200">
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> Course and subject tracking</li>
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> Attendance monitoring</li>
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> Assignment and submission tracking</li>
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> CA and examination schedules</li>
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> Timetable and academic announcements</li>
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> Academic progress dashboard</li>
-                </ul>
-              </div>
-              <div class="glass-card p-5 rounded-2xl border-amber-500/30 space-y-3">
-                <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[11px] inline-block">CoursePilot — Personal Productivity</span>
-                <ul class="space-y-2 text-slate-200">
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Personalized daily planner</li>
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Free-time management</li>
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Break and routine reminders</li>
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Habit tracking</li>
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Daily productivity reports</li>
-                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Smart suggestions for the next task</li>
-                </ul>
-              </div>
-            </div>
-            <p class="text-center text-xs text-emerald-300 font-semibold">Together, they create a centralized student ecosystem.</p>
-          </div>
-        `
-      },
-      {
-        num: 4,
-        title: "Everything starts with one dashboard.",
-        subtitle: "Simple 6-step student journey from login to daily progress review",
-        tag: "Slide 4 · How It Works",
-        content: `
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 py-4 text-xs">
-            <div class="glass-card p-4 rounded-xl border-slate-800 space-y-1.5">
-              <span class="text-brand-400 font-mono font-bold">1. LOGIN</span>
-              <h4 class="font-bold text-white text-sm">Personalized Account</h4>
-              <p class="text-slate-300">Access your personalized student account.</p>
-            </div>
-            <div class="glass-card p-4 rounded-xl border-slate-800 space-y-1.5">
-              <span class="text-indigo-400 font-mono font-bold">2. CONNECT ACADEMICS</span>
-              <h4 class="font-bold text-white text-sm">Courses &amp; Deadlines</h4>
-              <p class="text-slate-300">View courses, timetable, attendance and deadlines.</p>
-            </div>
-            <div class="glass-card p-4 rounded-xl border-slate-800 space-y-1.5">
-              <span class="text-amber-400 font-mono font-bold">3. SET YOUR ROUTINE</span>
-              <h4 class="font-bold text-white text-sm">Daily Responsibilities</h4>
-              <p class="text-slate-300">Add personal activities and daily responsibilities.</p>
-            </div>
-            <div class="glass-card p-4 rounded-xl border-slate-800 space-y-1.5">
-              <span class="text-emerald-400 font-mono font-bold">4. TRACK YOUR DAY</span>
-              <h4 class="font-bold text-white text-sm">Live Task Monitoring</h4>
-              <p class="text-slate-300">Monitor completed and pending tasks.</p>
-            </div>
-            <div class="glass-card p-4 rounded-xl border-slate-800 space-y-1.5">
-              <span class="text-sky-400 font-mono font-bold">5. GET SUGGESTIONS</span>
-              <h4 class="font-bold text-white text-sm">Smart Prioritization</h4>
-              <p class="text-slate-300">Know what to prioritize based on available time.</p>
-            </div>
-            <div class="glass-card p-4 rounded-xl border-slate-800 space-y-1.5">
-              <span class="text-rose-400 font-mono font-bold">6. REVIEW PROGRESS</span>
-              <h4 class="font-bold text-white text-sm">Productivity Insights</h4>
-              <p class="text-slate-300">Understand your academic and personal productivity.</p>
-            </div>
-          </div>
-        `
-      },
-      {
-        num: 5,
-        title: "One platform, multiple solutions.",
-        subtitle: "Core modules powering CoursePilot across academics, planning, lifestyle & analytics",
-        tag: "Slide 5 · Our Key Features",
-        content: `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-3 text-xs">
-            <div class="glass-card p-4 rounded-xl border-brand-500/30 space-y-2">
-              <h4 class="font-bold text-brand-300 text-sm flex items-center gap-2"><i class="fa-solid fa-graduation-cap"></i> Academic Hub</h4>
-              <ul class="list-disc pl-4 space-y-1 text-slate-300">
-                <li>Course dashboard</li>
-                <li>Attendance tracker</li>
-                <li>Assignment manager</li>
-                <li>CA and examination calendar</li>
-              </ul>
-            </div>
-            <div class="glass-card p-4 rounded-xl border-amber-500/30 space-y-2">
-              <h4 class="font-bold text-amber-300 text-sm flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles"></i> Smart CoursePilot Planner</h4>
-              <ul class="list-disc pl-4 space-y-1 text-slate-300">
-                <li>Daily schedule</li>
-                <li>Smart reminders</li>
-                <li>Free-time suggestions</li>
-                <li>Break management</li>
-              </ul>
-            </div>
-            <div class="glass-card p-4 rounded-xl border-emerald-500/30 space-y-2">
-              <h4 class="font-bold text-emerald-300 text-sm flex items-center gap-2"><i class="fa-solid fa-user-gear"></i> Student Lifestyle Mode</h4>
-              <ul class="list-disc pl-4 space-y-1 text-slate-300">
-                <li>Hosteller routine management</li>
-                <li>Mess and meal reminders</li>
-                <li>Day-scholar commute planning</li>
-                <li>College-to-home scheduling</li>
-              </ul>
-            </div>
-            <div class="glass-card p-4 rounded-xl border-indigo-500/30 space-y-2">
-              <h4 class="font-bold text-indigo-300 text-sm flex items-center gap-2"><i class="fa-solid fa-chart-pie"></i> Performance Analytics</h4>
-              <ul class="list-disc pl-4 space-y-1 text-slate-300">
-                <li>Daily task completion</li>
-                <li>Weekly productivity reports</li>
-                <li>Pending academic work</li>
-                <li>Progress tracking</li>
-              </ul>
-            </div>
-          </div>
-        `
-      },
-      {
-        num: 6,
-        title: "Because every student's routine is different.",
-        subtitle: "The platform adapts to the student's lifestyle instead of forcing everyone to follow the same routine.",
-        tag: "Slide 6 · Personalization",
-        content: `
-          <div class="space-y-4 py-3">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-              <div class="glass-card p-5 rounded-2xl border-brand-500/30 space-y-3">
-                <h4 class="font-bold text-white text-base flex items-center gap-2"><i class="fa-solid fa-bed text-brand-400"></i> For Hostellers</h4>
-                <ul class="space-y-2 text-slate-300">
-                  <li>• Manage hostel and college schedules</li>
-                  <li>• Track meals and personal routines</li>
-                  <li>• Organize study sessions and free time</li>
-                  <li>• Get reminders for everyday responsibilities</li>
-                </ul>
-              </div>
-              <div class="glass-card p-5 rounded-2xl border-amber-500/30 space-y-3">
-                <h4 class="font-bold text-white text-base flex items-center gap-2"><i class="fa-solid fa-bus text-amber-400"></i> For Day Scholars</h4>
-                <ul class="space-y-2 text-slate-300">
-                  <li>• Manage college and home schedules</li>
-                  <li>• Plan commute time</li>
-                  <li>• Organize study sessions after returning home</li>
-                  <li>• Track assignments and upcoming deadlines</li>
-                </ul>
-              </div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-center text-slate-200">
-              The platform adapts to the student's lifestyle instead of forcing everyone to follow the same routine.
-            </div>
-          </div>
-        `
-      },
-      {
-        num: 7,
-        title: "Everything you need, at a glance.",
-        subtitle: "Inspired by the centralized experience of student platforms like LPU Touch, extended with personal productivity features.",
-        tag: "Slide 7 · The Dashboard Experience",
-        content: `
-          <div class="space-y-5 py-3">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-semibold text-white"><i class="fa-solid fa-calendar-day text-brand-400 mr-1.5"></i> Today's timetable</div>
-              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-semibold text-white"><i class="fa-solid fa-percent text-emerald-400 mr-1.5"></i> Attendance overview</div>
-              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-semibold text-white"><i class="fa-solid fa-file-lines text-amber-400 mr-1.5"></i> Upcoming assignments</div>
-              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-semibold text-white"><i class="fa-solid fa-bullseye text-rose-400 mr-1.5"></i> Next CA or examination</div>
-              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-semibold text-white"><i class="fa-solid fa-list-check text-indigo-400 mr-1.5"></i> Pending tasks</div>
-              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-semibold text-white"><i class="fa-solid fa-clock text-sky-400 mr-1.5"></i> Available free time</div>
-              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-semibold text-white col-span-2"><i class="fa-solid fa-chart-simple text-emerald-300 mr-1.5"></i> Daily productivity summary</div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-brand-500/10 border border-brand-500/30 text-xs">
-              <span class="text-slate-200 font-semibold">Inspired by the centralized experience of student platforms like LPU Touch, but extended with personal productivity features.</span>
-              <button onclick="switchTab('app')" class="px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-bold transition">Open Live Dashboard →</button>
-            </div>
-          </div>
-        `
-      },
-      {
-        num: 8,
-        title: "What Makes Us Different?",
-        subtitle: "Moving from passive academic alerts to complete day management",
-        tag: "Slide 8 · Comparison & USP",
-        content: `
-          <div class="space-y-4 py-2 text-xs">
-            <div class="overflow-x-auto rounded-xl border border-slate-800">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-900 border-b border-slate-800 text-slate-400 text-[11px] uppercase font-bold">
-                    <th class="p-3">Traditional student apps</th>
-                    <th class="p-3 text-brand-400">CoursePilot</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-800/70">
-                  <tr><td class="p-3 text-slate-400">Academic information</td><td class="p-3 font-bold text-white">Academics + lifestyle</td></tr>
-                  <tr><td class="p-3 text-slate-400">Fixed timetable</td><td class="p-3 font-bold text-white">Personalized daily planner</td></tr>
-                  <tr><td class="p-3 text-slate-400">Basic notifications</td><td class="p-3 font-bold text-white">Context-based reminders</td></tr>
-                  <tr><td class="p-3 text-slate-400">Course tracking</td><td class="p-3 font-bold text-white">Course + task tracking</td></tr>
-                  <tr><td class="p-3 text-slate-400">Limited daily planning</td><td class="p-3 font-bold text-emerald-400">Complete day management</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 font-semibold text-center">
-              Our USP: We don't just tell students what is happening in college. We help them decide what to do with their entire day.
-            </div>
-          </div>
-        `
-      },
-      {
-        num: 9,
-        title: "Making student life smarter.",
-        subtitle: "Our long-term vision is to make the platform useful for students across different universities, not just one campus.",
-        tag: "Slide 9 · Future Scope",
-        content: `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 py-3 text-xs">
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2.5"><i class="fa-solid fa-robot text-brand-400"></i><span class="font-semibold text-white">AI-powered daily schedule suggestions</span></div>
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2.5"><i class="fa-solid fa-list-ol text-amber-400"></i><span class="font-semibold text-white">Smart assignment prioritization</span></div>
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2.5"><i class="fa-solid fa-book-open-reader text-emerald-400"></i><span class="font-semibold text-white">Personalized study recommendations</span></div>
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2.5"><i class="fa-solid fa-calendar-check text-sky-400"></i><span class="font-semibold text-white">Calendar synchronization</span></div>
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2.5"><i class="fa-solid fa-plug text-indigo-400"></i><span class="font-semibold text-white">Integration with college ERP/LMS platforms</span></div>
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2.5"><i class="fa-solid fa-chart-line text-rose-400"></i><span class="font-semibold text-white">Predictive academic progress insights</span></div>
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2.5 sm:col-span-2"><i class="fa-solid fa-building-columns text-emerald-300"></i><span class="font-semibold text-white">Cross-college support across universities</span></div>
-          </div>
-        `
-      },
-      {
-        num: 10,
-        title: "Your Academics. Your Routine. Your Progress.",
-        subtitle: "CoursePilot aims to transform the way students manage college life.",
-        tag: "Slide 10 · Conclusion",
-        content: `
-          <div class="space-y-6 text-center max-w-2xl mx-auto py-6">
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-              By combining academic information with personal productivity, we can help students spend less time managing their responsibilities and more time achieving their goals.
-            </p>
-            <div class="space-y-1">
-              <p class="text-sm font-bold text-slate-200">We are not building just another student app.</p>
-              <p class="text-base sm:text-lg font-extrabold text-brand-400">We are building a smarter way to experience student life.</p>
-            </div>
-            <div class="pt-4 border-t border-slate-800">
-              <h3 class="text-2xl font-extrabold text-white tracking-wider">COURSEPILOT</h3>
-              <p class="text-sm text-amber-300 italic font-semibold mt-1">Plan Better. Learn Smarter. Live Organized.</p>
-            </div>
-          </div>
-        `
-      }
-    ];
-
-    let currentSlideIdx = 0;
-
-    function renderSlide() {
-      const slide = slidesData[currentSlideIdx];
-      document.getElementById('slide-indicator').innerText = `Slide ${slide.num} / ${slidesData.length}`;
-      document.getElementById('slide-footer-tag').innerText = slide.tag;
-
-      const body = document.getElementById('slide-content-body');
-      body.innerHTML = `
-        <div class="space-y-1">
-          <span class="text-xs font-mono font-bold text-brand-400 uppercase tracking-widest">${slide.tag}</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${slide.title}</h2>
-          <p class="text-xs sm:text-sm text-slate-400">${slide.subtitle}</p>
-        </div>
-        <div>${slide.content}</div>
-      `;
-
-      const thumbContainer = document.getElementById('slide-thumbnails');
-      thumbContainer.innerHTML = slidesData.map((s, idx) => `
-        <button onclick="goToSlide(${idx})" class="flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-          currentSlideIdx === idx 
-          ? 'bg-brand-600 text-white shadow' 
-          : 'bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800'
-        }">
-          Slide ${s.num}
-        </button>
-      `).join('');
-    }
-
-    function prevSlide() {
-      if (currentSlideIdx > 0) {
-        currentSlideIdx--;
-        renderSlide();
-      }
-    }
-
-    function nextSlide() {
-      if (currentSlideIdx < slidesData.length - 1) {
-        currentSlideIdx++;
-        renderSlide();
-      }
-    }
-
-    function goToSlide(idx) {
-      currentSlideIdx = idx;
-      renderSlide();
-    }
-
-    function toggleSlideFullScreen() {
-      const stage = document.getElementById('slide-stage');
-      if (!document.fullscreenElement) {
-        stage.requestFullscreen().catch(err => alert(err.message));
-      } else {
-        document.exitFullscreen();
-      }
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
+      renderAuthGate();
       renderApp();
       renderCoursesView();
       renderCgpaCalculator();
       renderExamHub();
-      renderSlide();
       renderReportTOC();
       populateReportView();
       updateUserHeader();
